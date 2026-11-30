@@ -13,7 +13,7 @@ FROM composer:2 AS dependencies
 WORKDIR /app
 
 COPY . .
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --ignore-platform-req=php
 
 FROM php:8.2-apache
 
