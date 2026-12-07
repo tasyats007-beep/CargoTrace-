@@ -15,3 +15,5 @@ yarn-error.log
 /.vscode
 
 /certs/
+!/certs/
+!/certs/isrgrootx1.pem
