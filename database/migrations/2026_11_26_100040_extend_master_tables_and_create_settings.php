@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -8,26 +9,27 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('carriers', function (Blueprint $table) {
-            $table->string('service_type')->default('sea')->after('code');
-            $table->string('contact_email')->nullable()->after('service_type');
-            $table->string('phone')->nullable()->after('contact_email');
-            $table->boolean('is_active')->default(true)->after('phone');
+            $table->string('service_type')->default('sea');
+            $table->string('contact_email')->nullable();
+            $table->string('phone')->nullable();
+            $table->boolean('is_active')->default(true);
         });
 
         Schema::table('locations', function (Blueprint $table) {
-            $table->string('city')->nullable()->after('name');
-            $table->string('country')->nullable()->after('city');
-            $table->boolean('is_hub')->default(false)->after('type');
+            $table->string('city')->nullable();
+            $table->string('country')->nullable();
+            $table->boolean('is_hub')->default(false);
         });
 
         Schema::table('notifications', function (Blueprint $table) {
-            $table->foreignId('shipment_id')->nullable()->after('user_id')->constrained('shipments')->onDelete('cascade');
-            $table->string('type')->default('info')->after('body');
+            $table->foreignId('shipment_id')->nullable()
+                ->constrained('shipments')->onDelete('cascade');
+            $table->string('type')->default('info');
         });
 
         Schema::table('audit_logs', function (Blueprint $table) {
-            $table->text('description')->nullable()->after('model_id');
-            $table->json('metadata')->nullable()->after('description');
+            $table->text('description')->nullable();
+            $table->json('metadata')->nullable();
         });
 
         Schema::create('settings', function (Blueprint $table) {
@@ -57,7 +59,9 @@ return new class extends Migration {
         });
 
         Schema::table('carriers', function (Blueprint $table) {
-            $table->dropColumn(['service_type', 'contact_email', 'phone', 'is_active']);
+            $table->dropColumn([
+                'service_type', 'contact_email', 'phone', 'is_active'
+            ]);
         });
     }
 };
